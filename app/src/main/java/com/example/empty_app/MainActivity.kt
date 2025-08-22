@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.sp
 
 class MainActivity : ComponentActivity() {
 
-    private val vm: CounterViewModel by viewModels() // ViewModel tanımlandı
+    private val vm: CounterViewModel by viewModels()
     private val langLang  = mutableListOf<String>("English", "Türkçe")
     private val langReset = mutableListOf<String>("Reset", "Yenile")
     private val langLight = mutableListOf<String>("Light Theme", "Açık Tema")
@@ -44,11 +44,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            val isDark by vm.isDarkTheme.collectAsState() // Tema state
-            val isTurkish by vm.isTurkish.collectAsState() // Dil state
-            val count by vm.count.collectAsState() // Sayaç state
+            val isDark by vm.isDarkTheme.collectAsState()
+            val isTurkish by vm.isTurkish.collectAsState()
+            val count by vm.count.collectAsState()
 
-            Empty_AppTheme(darkTheme = isDark) { // Tema seçimine göre uygulama görünümü
+            Empty_AppTheme(darkTheme = isDark) {
                 Scaffold(
                     topBar = {
                         Row(
@@ -78,7 +78,7 @@ class MainActivity : ComponentActivity() {
                             text = langAppName[isTurkish],
                             fontSize = 40.sp,
                             color = Color.Red,
-                            modifier = Modifier.padding(bottom = 100.dp) // başlık biraz yukarıda
+                            modifier = Modifier.padding(bottom = 100.dp)
                         )
                         Text(
                             text = count.toString(),
@@ -89,7 +89,7 @@ class MainActivity : ComponentActivity() {
                             Button(onClick = { vm.decrement() }) { Text(text = "-") }
                         }
                         Button(onClick = { vm.reset() }) {
-                            Text(text = langReset[isTurkish]) // Dil ayarına göre değişen text
+                            Text(text = langReset[isTurkish])
                         }
                     }
                 }
@@ -97,21 +97,3 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-
-/*@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Merhaba $name!",
-        modifier = modifier
-            .background(Color.Red),
-        color = Color.Yellow
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Empty_AppTheme {
-        Greeting("Can")
-    }
-}*/
